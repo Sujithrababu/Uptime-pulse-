@@ -1,0 +1,25 @@
+# Dependencies & virtual environments
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+
+# Build & Python cache artifacts
+frontend/dist/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Local databases & environment secrets
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

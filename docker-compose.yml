@@ -1,0 +1,18 @@
+services:
+  uptime-pulse:
+    build: .
+    container_name: uptime-pulse
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - UPTIME_DB_PATH=/data/uptime.db
+      - UPTIME_LOG_RETENTION_DAYS=${UPTIME_LOG_RETENTION_DAYS:-30}
+      - UPTIME_ADMIN_PASSWORD=${UPTIME_ADMIN_PASSWORD:-}
+      - UPTIME_AUTH_SECRET=${UPTIME_AUTH_SECRET:-}
+      - UPTIME_CORS_ORIGINS=${UPTIME_CORS_ORIGINS:-*}
+    volumes:
+      - uptime_data:/data
+
+volumes:
+  uptime_data:
